@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        function validateForm() {
+            const name = document.forms["contactForm"]["fullname"].value;
+            const email = document.forms["contactForm"]["email"].value;
+            const country = document.forms["contactForm"]["country"].value;
+            const message = document.forms["contactForm"]["message"].value;
+
+            if (name === "" || email === "" || country === "" || message === "") {
+                alert("⚠️ Please fill in all fields before submitting.");
+                return false;
+            }
+
+            const subject = "New Contact Form Message from " + name;
+            const body = 
+                "Full Name: " + name + "%0D%0A" + 
+                "Email: " + email + "%0D%0A" + 
+                "Country: " + country + "%0D%0A" + 
+                "Message: " + message;
+
+            window.location.href = 
+                "mailto:maalzaareer23@cit.just.edu.jo?subject=" + encodeURIComponent(subject) + 
+                "&body=" + body;
+
+            return false; 
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Contact Me</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="contact.html" class="active">Contact Me</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="contact-section">
+        <h2>Get In Touch</h2>
+        <form name="contactForm" onsubmit="return validateForm()">
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname">
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email">
+
+            <label for="country">Country:</label>
+            <input type="text" id="country" name="country">
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>📧 <a href="mailto:maalzaareer23@cit.just.edu.jo">maalzaareer23@cit.just.edu.jo</a></p>
+        <p>© 2025 Mustafa Al-Zaareer | Cybersecurity Portfolio</p>
+    </footer>
+</body>
+</html>
